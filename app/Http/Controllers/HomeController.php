@@ -9,7 +9,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         
         $response = Http::get($backendUrl . '/fields');
         $fields = collect($response->json() ?? []);

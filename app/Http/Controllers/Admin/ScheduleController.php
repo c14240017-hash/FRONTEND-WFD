@@ -11,7 +11,7 @@ class ScheduleController extends Controller
 {
     public function index(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/schedules', $request->all());
@@ -29,7 +29,7 @@ class ScheduleController extends Controller
 
     public function store(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/admin/schedules', $request->all());
@@ -45,7 +45,7 @@ class ScheduleController extends Controller
 
     public function update(Request $request, $id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->put($backendUrl . '/admin/schedules/' . $id, $request->all());
@@ -60,7 +60,7 @@ class ScheduleController extends Controller
 
     public function destroy($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->delete($backendUrl . '/admin/schedules/' . $id);
@@ -75,7 +75,7 @@ class ScheduleController extends Controller
 
     public function toggleStatus($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/admin/schedules/' . $id . '/toggle');
@@ -91,7 +91,7 @@ class ScheduleController extends Controller
 
     public function destroyAll(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/admin/schedules/destroy-all', $request->all());

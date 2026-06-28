@@ -152,7 +152,7 @@
                                 <div class="bg-white rounded-2xl border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group h-full">
                                     <!-- Image section with badges -->
                                     <div class="relative h-52 bg-slate-100 overflow-hidden flex-shrink-0">
-                                        <img src="{{ $field->image ? asset('storage/' . $field->image) : 'https://images.unsplash.com/photo-1544919982-b61976f0ba43?auto=format&fit=crop&q=80&w=800' }}"
+                                        <img src="{{ $field->image ? config('services.backend.public_url') . '/storage/' . $field->image : 'https://images.unsplash.com/photo-1544919982-b61976f0ba43?auto=format&fit=crop&q=80&w=800' }}"
                                             alt="{{ $field->name_fields }}"
                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
                                         

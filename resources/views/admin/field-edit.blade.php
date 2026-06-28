@@ -86,7 +86,7 @@
                     @if($field->image)
                         <div class="mt-2">
                             <p class="text-xs text-slate-500 mb-1">Current photo:</p>
-                            <img src="{{ asset('storage/' . $field->image) }}" alt="Field Photo" class="h-20 w-auto rounded-md object-cover border border-slate-200">
+                            <img src="{{ config('services.backend.public_url') . '/storage/' . $field->image }}" alt="Field Photo" class="h-20 w-auto rounded-md object-cover border border-slate-200">
                         </div>
                     @endif
                 </div>

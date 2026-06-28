@@ -11,7 +11,7 @@ class AuthController extends Controller
 {
     public function loginSubmit(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
 
         $response = Http::post($backendUrl . '/login', [
             'email' => $request->email,
@@ -44,7 +44,7 @@ class AuthController extends Controller
 
     public function registerSubmit(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
 
         // Post registration to backend
         $response = Http::post($backendUrl . '/register', [
@@ -84,13 +84,13 @@ class AuthController extends Controller
     public function googleAuth()
     {
         // Redirect directly to the Backend Google Auth route
-        $backendPublicUrl = env('BACKEND_PUBLIC_URL', 'http://localhost:8001');
+        $backendPublicUrl = config('services.backend.public_url');
         return redirect()->away($backendPublicUrl . '/auth/google');
     }
 
     public function googleCallbackForward(Request $request)
     {
-        $backendPublicUrl = env('BACKEND_PUBLIC_URL', 'http://localhost:8001');
+        $backendPublicUrl = config('services.backend.public_url');
         
         $query = $request->getQueryString();
         return redirect()->away($backendPublicUrl . '/auth/google/callback?' . $query);
@@ -124,7 +124,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = session('api_token');
 
         if ($token) {

@@ -16,7 +16,7 @@
         </div>
 
         <div class="relative h-[350px] rounded-2xl overflow-hidden mb-8 shadow-sm border border-slate-200">
-            <img src="{{ $field->image ? asset('storage/' . $field->image) : 'https://images.unsplash.com/photo-1544919982-b61976f0ba43?auto=format&fit=crop&q=80&w=2000' }}" 
+            <img src="{{ $field->image ? config('services.backend.public_url') . '/storage/' . $field->image : 'https://images.unsplash.com/photo-1544919982-b61976f0ba43?auto=format&fit=crop&q=80&w=2000' }}" 
                  alt="{{ $field->name_fields }}" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
             

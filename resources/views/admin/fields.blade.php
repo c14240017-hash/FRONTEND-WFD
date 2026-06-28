@@ -32,7 +32,7 @@
                         <td class="py-4 px-6">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 bg-slate-200 rounded-lg overflow-hidden flex-shrink-0">
-                                    <img src="{{ $field->image ? asset('storage/' . $field->image) : 'https://images.unsplash.com/photo-1544919982-b61976f0ba43?auto=format&fit=crop&q=80&w=100' }}" class="w-full h-full object-cover">
+                                    <img src="{{ $field->image ? config('services.backend.public_url') . '/storage/' . $field->image : 'https://images.unsplash.com/photo-1544919982-b61976f0ba43?auto=format&fit=crop&q=80&w=100' }}" class="w-full h-full object-cover">
                                 </div>
                                 <span class="font-semibold text-slate-800">{{ $field->name_fields }}</span>
                             </div>

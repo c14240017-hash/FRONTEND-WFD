@@ -10,7 +10,7 @@ class BookingController extends Controller
 {
     public function history(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/user/history', $request->all());
@@ -40,7 +40,7 @@ class BookingController extends Controller
 
     public function store(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
         $rescheduleId = session('reschedule_booking_id');
 
@@ -75,7 +75,7 @@ class BookingController extends Controller
 
     public function cancel(Request $request, $id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/booking/' . $id . '/cancel', [
@@ -100,7 +100,7 @@ class BookingController extends Controller
 
     public function reschedule(Request $request, $id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/booking/' . $id . '/reschedule');
@@ -128,7 +128,7 @@ class BookingController extends Controller
 
     public function checkout($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/booking/' . $id . '/checkout');
@@ -151,7 +151,7 @@ class BookingController extends Controller
 
     public function show($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/booking/' . $id);
@@ -173,7 +173,7 @@ class BookingController extends Controller
 
     public function invoice($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/booking/' . $id . '/invoice');

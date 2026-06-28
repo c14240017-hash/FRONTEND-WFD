@@ -10,7 +10,7 @@ class AdminController extends Controller
 {
     public function dashboard()
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/dashboard');
@@ -39,7 +39,7 @@ class AdminController extends Controller
 
     public function fields()
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/fields');
@@ -50,7 +50,7 @@ class AdminController extends Controller
 
     public function storeField(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $requestHttp = Http::withToken($token);
@@ -81,7 +81,7 @@ class AdminController extends Controller
 
     public function editField($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/fields/' . $id . '/edit');
@@ -96,10 +96,16 @@ class AdminController extends Controller
 
     public function updateField(Request $request, $id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $requestHttp = Http::withToken($token);
+
+        \Illuminate\Support\Facades\Log::info('Frontend updateField request:', [
+            'has_image' => $request->hasFile('image'),
+            'image_error' => $request->hasFile('image') ? $request->file('image')->getError() : null,
+            'image_valid' => $request->hasFile('image') ? $request->file('image')->isValid() : null
+        ]);
 
         if ($request->hasFile('image')) {
             $requestHttp->attach(
@@ -127,7 +133,7 @@ class AdminController extends Controller
 
     public function destroyField($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->delete($backendUrl . '/admin/fields/' . $id);
@@ -143,7 +149,7 @@ class AdminController extends Controller
 
     public function users()
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/users');
@@ -159,7 +165,7 @@ class AdminController extends Controller
 
     public function editUser($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/users/' . $id . '/edit');
@@ -174,7 +180,7 @@ class AdminController extends Controller
 
     public function updateUser(Request $request, $id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->put($backendUrl . '/admin/users/' . $id, $request->all());
@@ -189,7 +195,7 @@ class AdminController extends Controller
 
     public function toggleBanUser($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/admin/users/' . $id . '/ban');
@@ -206,7 +212,7 @@ class AdminController extends Controller
 
     public function bookings()
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/bookings');
@@ -217,7 +223,7 @@ class AdminController extends Controller
 
     public function bookingDetail($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/bookings/' . $id);
@@ -232,7 +238,7 @@ class AdminController extends Controller
 
     public function bookingInvoice($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->get($backendUrl . '/admin/bookings/' . $id . '/invoice');
@@ -247,7 +253,7 @@ class AdminController extends Controller
 
     public function forcePaid($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/admin/bookings/' . $id . '/force-paid');
@@ -262,7 +268,7 @@ class AdminController extends Controller
 
     public function cancelBooking($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/admin/bookings/' . $id . '/cancel');

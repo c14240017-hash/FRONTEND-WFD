@@ -68,7 +68,7 @@
                 @php $first = $sports->first(); @endphp
                 <!-- Large Card -->
                 <a href="{{ route('fields.index', ['sports' => $first->type_fields]) }}" class="group relative rounded-3xl overflow-hidden md:col-span-2 aspect-[2/1] lg:aspect-auto lg:h-full min-h-[400px] shadow-lg hover:shadow-2xl transition-all duration-500 block">
-                    <img src="{{ $first->image ? asset('storage/' . $first->image) : 'https://images.unsplash.com/photo-1524015368236-bbf6f72545b6?auto=format&fit=crop&q=80&w=1000' }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-in-out">
+                    <img src="{{ $first->image ? config('services.backend.public_url') . '/storage/' . $first->image : 'https://images.unsplash.com/photo-1524015368236-bbf6f72545b6?auto=format&fit=crop&q=80&w=1000' }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-in-out">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
                     
                     <div class="absolute top-6 right-6 bg-white/20 backdrop-blur-md rounded-full px-4 py-2 border border-white/30 z-10">
@@ -96,7 +96,7 @@
                 @foreach($sports->skip(1) as $sport)
                     <!-- Small Card -->
                     <a href="{{ route('fields.index', ['sports' => $sport->type_fields]) }}" class="group relative rounded-3xl overflow-hidden flex-1 shadow-lg hover:shadow-2xl transition-all duration-500 block min-h-[250px]">
-                        <img src="{{ $sport->image ? asset('storage/' . $sport->image) : 'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&q=80&w=800' }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-in-out">
+                        <img src="{{ $sport->image ? config('services.backend.public_url') . '/storage/' . $sport->image : 'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&q=80&w=800' }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-in-out">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
                         <div class="absolute bottom-6 left-6 right-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500 z-10">
                             <h3 class="text-2xl font-bold text-white mb-1">{{ $sport->type_fields }}</h3>

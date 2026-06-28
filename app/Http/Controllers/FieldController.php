@@ -10,7 +10,7 @@ class FieldController extends Controller
 {
     public function index(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         
         // Fetch from backend API
         $response = Http::get($backendUrl . '/fields', $request->all());
@@ -41,7 +41,7 @@ class FieldController extends Controller
 
     public function show($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         
         $response = Http::get($backendUrl . '/fields/' . $id);
         

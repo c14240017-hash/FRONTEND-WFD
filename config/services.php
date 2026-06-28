@@ -40,4 +40,9 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
 
+    'backend' => [
+        'url' => env('BACKEND_API_URL', 'http://127.0.0.1:8001/api'),
+        'public_url' => env('BACKEND_PUBLIC_URL', 'http://127.0.0.1:8001'),
+    ],
+
 ];

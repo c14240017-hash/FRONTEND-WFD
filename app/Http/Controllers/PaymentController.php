@@ -10,7 +10,7 @@ class PaymentController extends Controller
 {
     public function forcePaid($id)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8000/api');
+        $backendUrl = config('services.backend.url');
         $token = $this->getToken();
 
         $response = Http::withToken($token)->post($backendUrl . '/payment/force-paid/' . $id);
