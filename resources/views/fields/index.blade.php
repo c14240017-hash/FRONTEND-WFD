@@ -57,7 +57,7 @@
                                 <label class="block text-sm font-semibold text-slate-700 mb-2">Sports</label>
                                 <div class="space-y-2">
                                     @php
-                                        $sports = ['Futsal', 'Badminton', 'Basket', 'Voli', 'Tenis'];
+                                        $sports = ['Futsal', 'Badminton', 'Basketball', 'Volleyball', 'Tennis'];
                                         $selectedSports = request('sports', []);
                                         $otherSports = array_diff((array) $selectedSports, $sports);
                                         $hasOther = count($otherSports) > 0;
@@ -71,7 +71,7 @@
                                                     {{ in_array($sport, (array) $selectedSports) ? 'checked' : '' }}
                                                     onchange="this.form.submit()">
                                                 <span class="text-sm text-slate-600 group-hover:text-slate-800">
-                                                    @if($sport == 'Futsal') Futsal <i class="far fa-futbol text-blue-500 ml-1"></i> @elseif($sport == 'Badminton') Badminton <i class="fas fa-volleyball-ball text-blue-500 ml-1"></i> @elseif($sport == 'Basket') Basketball <i class="fas fa-basketball-ball text-blue-500 ml-1"></i> @elseif($sport == 'Voli') Volleyball <i class="fas fa-volleyball-ball text-blue-500 ml-1"></i> @elseif($sport == 'Tenis') Tennis <i class="fas fa-baseball-ball text-blue-500 ml-1"></i> @else {{ $sport }} @endif
+                                                    @if($sport == 'Futsal') Futsal <i class="far fa-futbol text-blue-500 ml-1"></i> @elseif($sport == 'Badminton') Badminton <i class="fas fa-volleyball-ball text-blue-500 ml-1"></i> @elseif($sport == 'Basketball') Basketball <i class="fas fa-basketball-ball text-blue-500 ml-1"></i> @elseif($sport == 'Volleyball') Volleyball <i class="fas fa-volleyball-ball text-blue-500 ml-1"></i> @elseif($sport == 'Tennis') Tennis <i class="fas fa-baseball-ball text-blue-500 ml-1"></i> @else {{ $sport }} @endif
                                                 </span>
                                             </label>
                                         @endforeach

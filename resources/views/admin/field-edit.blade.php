@@ -93,7 +93,7 @@
             </div>
 
             @php
-                $attachedFacilities = $field->facilities->pluck('name_facilities')->toArray();
+                $attachedFacilities = collect($field->facilities ?? [])->pluck('name_facilities')->toArray();
                 $standardNames = ['Free WiFi', 'Shower Room', 'Secure Parking', 'Full AC Area', 'Locker Room', 'Canteen', 'Lightings', 'Toilet', 'Prayer Room'];
                 $customAttached = array_filter($attachedFacilities, function($name) use ($standardNames) {
                     return !in_array($name, $standardNames);
