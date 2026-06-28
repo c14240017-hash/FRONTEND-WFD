@@ -84,18 +84,16 @@ class AuthController extends Controller
     public function googleAuth()
     {
         // Redirect directly to the Backend Google Auth route
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8001/api');
-        $baseUrl = str_replace('/api', '', $backendUrl);
-        return redirect()->away($baseUrl . '/auth/google');
+        $backendPublicUrl = env('BACKEND_PUBLIC_URL', 'http://localhost:8001');
+        return redirect()->away($backendPublicUrl . '/auth/google');
     }
 
     public function googleCallbackForward(Request $request)
     {
-        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8001/api');
-        $baseUrl = str_replace('/api', '', $backendUrl);
+        $backendPublicUrl = env('BACKEND_PUBLIC_URL', 'http://localhost:8001');
         
         $query = $request->getQueryString();
-        return redirect()->away($baseUrl . '/auth/google/callback?' . $query);
+        return redirect()->away($backendPublicUrl . '/auth/google/callback?' . $query);
     }
 
     public function googleSuccess(Request $request)

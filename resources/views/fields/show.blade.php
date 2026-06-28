@@ -218,13 +218,19 @@
                 }
 
                 const statusRaw = schedule.status_schedules;
-                if (statusRaw === null || statusRaw === undefined) return true;
-                
-                const status = String(statusRaw).toLowerCase().trim();
-                if (status === 'tersedia' || status === 'available' || status === '0') {
-                    return false;
+                if (statusRaw && String(statusRaw).toLowerCase().trim() === 'locked') return true;
+
+                if (schedule.bookings && Array.isArray(schedule.bookings)) {
+                    const isBooked = schedule.bookings.some(b => 
+                        b.subcourt_name === this.selectedSubcourt &&
+                        (b.status_bookings === 'Pending' || b.status_bookings === 'Paid' || b.status_bookings === 'Done')
+                    );
+                    if (isBooked) {
+                        return true;
+                    }
                 }
-                return true; 
+                
+                return false; 
             },
 
             getButtonClass(schedule) {
