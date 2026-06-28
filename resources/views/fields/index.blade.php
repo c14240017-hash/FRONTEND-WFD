@@ -57,7 +57,7 @@
                                 <label class="block text-sm font-semibold text-slate-700 mb-2">Sports</label>
                                 <div class="space-y-2">
                                     @php
-                                        $sports = ['Futsal', 'Badminton', 'Basket', 'Voli', 'Tenis'];
+                                        $sports = ['Futsal', 'Badminton', 'Basketball', 'Volleyball', 'Tennis'];
                                         $selectedSports = request('sports', []);
                                         $otherSports = array_diff((array) $selectedSports, $sports);
                                         $hasOther = count($otherSports) > 0;
