@@ -115,7 +115,7 @@ class AdminController extends Controller
             }
         }
 
-        $response = $requestHttp->post($backendUrl . '/admin/fields/' . $id, $request->except(['image', 'facilities']));
+        $response = $requestHttp->post($backendUrl . '/admin/fields/' . $id, $request->except(['image', 'facilities', '_method']));
 
         if ($response->successful()) {
             return redirect()->route('admin.fields')->with('success', 'Field updated successfully.');

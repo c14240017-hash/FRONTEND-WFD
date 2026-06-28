@@ -23,7 +23,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-slate-500">Active (7 days)</p>
+                    <p class="text-sm font-medium text-slate-500">Active</p>
                     <p class="text-2xl font-extrabold text-green-600 mt-1">{{ $activeNow ?? 0 }}</p>
                 </div>
                 <div class="w-10 h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center">

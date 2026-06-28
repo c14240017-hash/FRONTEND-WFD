@@ -79,7 +79,7 @@
                         <div class="w-12 h-12 bg-accent-500 text-white rounded-2xl flex items-center justify-center text-xl mb-4 shadow-lg group-hover:-translate-y-2 transition-transform duration-500">
                             @if(strtolower($first->type_fields) == 'futsal') <i class="far fa-futbol"></i>
                             @elseif(strtolower($first->type_fields) == 'basket' || strtolower($first->type_fields) == 'basketball') <i class="fas fa-basketball-ball"></i>
-                            @elseif(strtolower($first->type_fields) == 'badminton') <i class="fas fa-volleyball-ball"></i>
+                            @elseif(strtolower($first->type_fields) == 'badminton') <svg class="inline-block" style="width: 1.5em; height: 1.5em; vertical-align: middle;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6a3 3 0 0 1 6 0v1H9V6z" fill="currentColor"/><path d="M9 7L6 19a1 1 0 0 0 1 1.2h10a1 1 0 0 0 1-1.2L15 7" /><path d="M9 7v13M12 7v13M15 7v13M6 13h12" /></svg>
                             @else <i class="fas fa-running"></i> @endif
                         </div>
                         <h3 class="text-3xl font-bold text-white mb-2">{{ $first->type_fields }}</h3>
