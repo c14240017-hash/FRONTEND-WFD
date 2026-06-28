@@ -162,10 +162,10 @@
                             </a>
                         @endauth
                         
-                        <button type="button" class="w-full bg-white border border-slate-200 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all text-sm flex justify-center items-center gap-2 shadow-sm">
+                        <a href="{{ route('contact') }}" class="w-full bg-white border border-slate-200 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all text-sm flex justify-center items-center gap-2 shadow-sm">
                             <div class="w-6 h-6 rounded-full bg-accent-100 text-accent-600 flex items-center justify-center text-[10px]">PE</div>
                             Ask Owner
-                        </button>
+                        </a>
                     </div>
                 </form>
             </div>

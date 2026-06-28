@@ -139,10 +139,10 @@
                 </div>
 
                 <div class="hidden md:flex items-center space-x-4">
-                    <div class="relative">
+                    <form action="{{ route('fields.index') }}" method="GET" class="relative">
                         <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input type="text" placeholder="Search fields..." class="bg-slate-100 border border-transparent text-sm rounded-full pl-9 pr-4 py-1.5 focus:bg-white focus:border-slate-300 focus:ring-2 focus:ring-primary-500 w-48 transition-all outline-none">
-                    </div>
+                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search fields..." class="bg-slate-100 border border-transparent text-sm rounded-full pl-9 pr-4 py-1.5 focus:bg-white focus:border-slate-300 focus:ring-2 focus:ring-primary-500 w-48 transition-all outline-none">
+                    </form>
                     
                     @guest
                         <a href="{{ route('login') }}" class="text-slate-600 hover:text-primary-600 font-bold text-sm px-2 transition">Sign In</a>

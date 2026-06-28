@@ -23,6 +23,7 @@ Route::post('/login', [AuthController::class, 'loginSubmit'])->name('login.submi
 Route::post('/register', [AuthController::class, 'registerSubmit'])->name('register.submit');
 Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('password.request');
 Route::get('/auth/google', [AuthController::class, 'googleAuth'])->name('auth.google');
+Route::get('/auth/google/callback', [AuthController::class, 'googleCallbackForward'])->name('auth.google.callback');
 Route::get('/auth/google/success', [AuthController::class, 'googleSuccess'])->name('auth.google.success');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 

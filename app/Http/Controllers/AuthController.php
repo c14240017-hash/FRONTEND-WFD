@@ -39,7 +39,7 @@ class AuthController extends Controller
             return redirect()->route('home')->with('success', 'Welcome back, ' . $apiUser['username'] . '!');
         }
 
-        return redirect()->route('home')->with('error', 'Invalid login credentials.');
+        return redirect()->route('login')->with('error', 'email atau password salah');
     }
 
     public function registerSubmit(Request $request)
@@ -84,7 +84,18 @@ class AuthController extends Controller
     public function googleAuth()
     {
         // Redirect directly to the Backend Google Auth route
-        return redirect()->away('http://127.0.0.1:8000/auth/google');
+        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8001/api');
+        $baseUrl = str_replace('/api', '', $backendUrl);
+        return redirect()->away($baseUrl . '/auth/google');
+    }
+
+    public function googleCallbackForward(Request $request)
+    {
+        $backendUrl = env('BACKEND_API_URL', 'http://127.0.0.1:8001/api');
+        $baseUrl = str_replace('/api', '', $backendUrl);
+        
+        $query = $request->getQueryString();
+        return redirect()->away($baseUrl . '/auth/google/callback?' . $query);
     }
 
     public function googleSuccess(Request $request)

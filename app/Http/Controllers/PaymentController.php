@@ -16,10 +16,10 @@ class PaymentController extends Controller
         $response = Http::withToken($token)->post($backendUrl . '/payment/force-paid/' . $id);
 
         if ($response->successful()) {
-            return back()->with('success', 'Payment status forced to PAID successfully.');
+            return response()->json(['success' => true]);
         }
 
-        return back()->with('error', 'Failed to update payment status.');
+        return response()->json(['success' => false, 'message' => 'Failed to update payment status.'], 500);
     }
 
     /**
